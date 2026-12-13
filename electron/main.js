@@ -85,12 +85,13 @@ function getWindowsGpuMetrics() {
 
   return runPowerShell(
     "$usageSamples=(Get-Counter '\\GPU Engine(*)\\Utilization Percentage' -ErrorAction SilentlyContinue).CounterSamples; " +
+    "$usage3dSamples=$usageSamples | Where-Object { $_.Path -match 'engtype_3D' }; " +
     "$memorySamples=(Get-Counter '\\GPU Process Memory(*)\\Dedicated Usage' -ErrorAction SilentlyContinue).CounterSamples; " +
-    "$usage=($usageSamples | Measure-Object -Property CookedValue -Sum); " +
+    "$usage=($usage3dSamples | Measure-Object -Property CookedValue -Maximum); " +
     "$memory=($memorySamples | Measure-Object -Property CookedValue -Sum); " +
     "$adapter=(Get-CimInstance Win32_VideoController | Sort-Object AdapterRAM -Descending | Select-Object -First 1).AdapterRAM; " +
-    "if (($usageSamples.Count -gt 0) -or ($memorySamples.Count -gt 0) -or $adapter) { " +
-    "[pscustomobject]@{usage=if ($usageSamples.Count -gt 0) { [math]::Round([math]::Min(100,[double]$usage.Sum),1) } else { $null }; " +
+    "if (($usage3dSamples.Count -gt 0) -or ($memorySamples.Count -gt 0) -or $adapter) { " +
+    "[pscustomobject]@{usage=if ($usage3dSamples.Count -gt 0) { [math]::Round([math]::Min(100,[double]$usage.Maximum),1) } else { $null }; " +
     "memoryUsed=if ($memorySamples.Count -gt 0) { [math]::Round(([double]$memory.Sum/1MB),1) } else { $null }; " +
     "memoryTotal=if ($adapter) { [math]::Round(([double]$adapter/1MB),1) } else { $null }} | ConvertTo-Json -Compress }"
   ).then(parseJsonOrNull);
@@ -595,14 +596,15 @@ function drawCardPanel(pdf, x, y, width, height, title, rows) {
     pdf.text(row[0], x + 5, rowY);
     pdf.setTextColor(0, 0, 0);
     pdf.setFont("helvetica", "bold");
-    const valueLines = pdf.splitTextToSize(String(row[1]), width - 64);
-    pdf.text(valueLines, x + width - 5, rowY, { align: "right" });
+    const valueWidth = width - 67;
+    const valueLines = pdf.splitTextToSize(String(row[1]), valueWidth);
+    pdf.text(valueLines, x + width - 8, rowY, { align: "right" });
     pdf.setFont("helvetica", "normal");
     pdf.setDrawColor(160, 160, 160);
     pdf.setLineDashPattern([0.5, 0.5], 0);
-    pdf.line(x + 5, rowY + 2.2, x + width - 5, rowY + 2.2);
+    pdf.line(x + 5, rowY + 3.2, x + 55, rowY + 3.2);
     pdf.setLineDashPattern([], 0);
-    rowY += Math.max(11, valueLines.length * 4.5 + 6);
+    rowY += Math.max(12, valueLines.length * 4.5 + 7);
   });
 }
 

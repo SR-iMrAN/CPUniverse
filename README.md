@@ -149,7 +149,7 @@ Hardware data is collected in the Electron main process, not imported into front
 
 System collection is cached for 15 seconds to reduce repeated Windows hardware queries. Every page automatically requests a new reading every 15 seconds, and the **Refresh** button requests a fresh reading instead of using that cache. Concurrent requests share the same in-flight collection. A system-information query can take up to 60 seconds before it times out; the ping query has a 10-second limit. If a hardware sensor or Windows API does not provide a reading, the related value remains `N/A`.
 
-On Windows, GPU usage and memory are also read from Performance Counters when the adapter's own sensors do not provide them. Battery AC/DC state uses Windows battery status and power-source information, so a disconnected battery is shown as **DC Battery** even when it is fully charged.
+On Windows, GPU usage is read from the 3D engine Performance Counters when the adapter's own sensors do not provide it. GPU memory is also read from Windows counters when available. Battery AC/DC state uses Windows battery status and power-source information, so a disconnected battery is shown as **DC Battery** even when it is fully charged.
 
 The RAM page groups processes by executable name and converts `memRss` from kilobytes to bytes. It displays the ten largest applications plus an `Others` grouping. Building heights are relative to the largest displayed application, so a 6 MB app appears taller than a 1 MB app. An `Others` value of 0 MB produces the minimum-height building instead of a large building. If `memRss` is unavailable, the collector falls back to the process memory percentage multiplied by total RAM.
 
@@ -163,6 +163,7 @@ The shared loader is a compact, non-blocking indicator at the bottom-left of the
 
 - The ID Card purchase date is saved locally through an IPC request.
 - ID Card and Report PDFs are created with jsPDF in the main process using styled layouts that match the application screens.
+- ID Card PDF rows use separate label/value columns and shortened divider lines so long values do not overlap.
 - Saving a PDF opens the Windows Save dialog. The app does not expose a general filesystem API to page scripts.
 - Full hardware serial numbers are not shown on the ID Card.
 
