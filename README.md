@@ -33,7 +33,7 @@ The installer is written to:
 
 ```text
 dist\cpUniverse Setup 1.0.0.exe
-```
+``
 
 It is an NSIS installer for 64-bit Windows. The installer:
 
