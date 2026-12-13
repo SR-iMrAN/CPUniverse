@@ -13,7 +13,7 @@
       <a class="button button-plain back-button" href="#home">← Back</a>
       <div class="page-title">
         <h1>GPU Moon</h1>
-        <p>Graphics processor readings. Unsupported sensor values are shown as N/A.</p>
+        <p>Live graphics processor usage, memory, temperature, and driver details.</p>
       </div>
       <span class="status-tag" id="gpuTag"><i></i><b>Checking</b></span>
     </header>
@@ -39,6 +39,7 @@
           <div><span>Temperature</span><b id="gpuTemp">N/A</b></div>
           <div><span>Driver</span><b id="gpuDriver">N/A</b></div>
         </div>
+        <div class="gpu-bar" aria-label="GPU usage"><span id="gpuUsageBar"></span></div>
       </div>
     </div>
   </main>

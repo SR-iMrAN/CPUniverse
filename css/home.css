@@ -11,12 +11,14 @@
 
 .universe {
   min-height: 420px;
+  overflow: hidden;
 }
 
 .universe svg {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 520px;
 }
 
 .world-line {
@@ -24,6 +26,17 @@
   stroke: #000000;
   stroke-width: 1.5;
   stroke-dasharray: 5 5;
+}
+
+.node .label-box {
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, .12));
+}
+
+.node[data-page="ram"] .label-box,
+.node[data-page="gpu"] .label-box,
+.node[data-page="network"] .label-box,
+.node[data-page="storage"] .label-box {
+  rx: 4px;
 }
 
 .node {

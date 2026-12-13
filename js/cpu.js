@@ -70,7 +70,15 @@
       ? Math.max(0, Math.min(100, currentUsage))
       : 0;
     var pressure = usage / 100;
-    var secondsPerBeat = 1.65 - pressure * 1.05;
+    var secondsPerBeat = usage < 10
+      ? 2.35
+      : usage < 30
+        ? 1.8
+        : usage < 70
+          ? 1.25
+          : usage < 90
+            ? 0.78
+            : 0.48;
     phase = (phase + delta / secondsPerBeat) % 1;
     var baselineMovement = hasCpuData
       ? Math.sin(time / 650) * 0.012 + Math.sin(time / 1700) * 0.008
@@ -89,7 +97,14 @@
     drawGrid();
 
     var center = height * 0.62;
-    var amplitude = height * (0.1 + pressure * 0.42);
+    var shapeScale = usage < 30
+      ? 0.62
+      : usage < 70
+        ? 0.88
+        : usage < 90
+          ? 1.18
+          : 1.38;
+    var amplitude = height * (0.1 + pressure * 0.42) * shapeScale;
     context.strokeStyle = "#000";
     context.lineWidth = 2.4;
     context.lineJoin = "round";

@@ -59,10 +59,6 @@
         return;
       }
 
-      document.addEventListener("cpUniverse:refresh", function () {
-        refreshBattery(true);
-      });
-
       if (!battery.hasBattery) {
         document.getElementById("batterySub").textContent =
           "Desktop or no battery detected. AC power is always in use.";
@@ -117,6 +113,10 @@
       tag.lastElementChild.textContent = acConnected ? "AC connected" : "On battery";
     });
   }
+
+  document.addEventListener("cpUniverse:refresh", function () {
+    refreshBattery(true);
+  });
 
   refreshBattery();
   setInterval(refreshBattery, 15000);

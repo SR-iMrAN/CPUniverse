@@ -64,13 +64,13 @@
         : 100;
     var waterPath = document.getElementById("homeWater");
     if (typeof waterLevel === "number") {
-      var waterY = 393 - Math.max(0, Math.min(100, waterLevel)) * 0.28;
+      var waterY = 389 - Math.max(0, Math.min(100, waterLevel)) * 0.28;
       waterPath.setAttribute(
         "d",
-        "M108 " + waterY +
-        " Q120 " + (waterY - 3) + " 132 " + waterY +
-        " T160 " + waterY +
-        " V389 Q160 393 153 393 H118 Q111 393 111 389 Z"
+        "M318 " + waterY +
+        " Q330 " + (waterY - 3) + " 342 " + waterY +
+        " T372 " + waterY +
+        " V385 Q372 389 365 389 H328 Q321 389 321 385 Z"
       );
     }
     waterPath.setAttribute("fill", data.battery.available ? "#82b9df" : "#9a9a9a");

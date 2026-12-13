@@ -83,29 +83,30 @@
     }
 
     window.cpUniverse.savePdf({
+      type: "id-card",
       title: "cpUniverse Device ID Card",
       fileName: "cpUniverse-ID-Card.pdf",
-      lines: [
-        "## cpUniverse Device ID Card",
-        "Device ID: " + identity.deviceId,
-        "",
-        "## Front",
-        "Computer: " + identity.manufacturer + " " + identity.model,
-        "Processor: " + identity.cpu,
-        "RAM: " + formatBytes(identity.ramBytes),
-        "Storage: " + formatBytes(identity.storageBytes),
-        "Windows: " + identity.windowsVersion,
-        "Purchase date: " + (identity.purchaseDate || "Not entered"),
-        "",
-        "## Back",
-        "Motherboard: " + identity.motherboardManufacturer + " " + identity.motherboard,
-        "BIOS: " + identity.bios,
-        "Graphics: " + identity.graphics,
-        "RAM maker: " + (makers.length ? makers.join(", ") : "N/A"),
-        "Windows installation date: " + identity.windowsInstallDate,
-        "First seen by cpUniverse: " + firstSeenText(identity.firstSeen),
-        "Serial number: Hidden"
-      ]
+      data: {
+        front: [
+          ["Device ID", identity.deviceId],
+          ["Computer", identity.manufacturer + " " + identity.model],
+          ["Processor", identity.cpu],
+          ["RAM", formatBytes(identity.ramBytes)],
+          ["Storage", formatBytes(identity.storageBytes)],
+          ["Windows", identity.windowsVersion],
+          ["Purchase date", identity.purchaseDate || "Not entered"]
+        ],
+        back: [
+          ["Motherboard",
+            identity.motherboardManufacturer + " " + identity.motherboard],
+          ["BIOS", identity.bios],
+          ["Graphics", identity.graphics],
+          ["RAM maker", makers.length ? makers.join(", ") : "N/A"],
+          ["Windows install", identity.windowsInstallDate],
+          ["First seen", firstSeenText(identity.firstSeen)],
+          ["Serial", "Hidden"]
+        ]
+      }
     });
   });
 

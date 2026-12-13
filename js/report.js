@@ -64,7 +64,10 @@
     var batteryStatus = "N/A";
     if (data.battery.available) {
       if (data.battery.hasBattery) {
-        batteryReading = percent(data.battery.percent);
+        var batterySource = data.battery.acConnected
+          ? "AC power"
+          : "DC battery";
+        batteryReading = percent(data.battery.percent) + " - " + batterySource;
         batteryStatus =
           typeof data.battery.percent !== "number"
             ? "N/A"
@@ -142,37 +145,29 @@
   document.getElementById("downloadReport").addEventListener("click", function () {
     if (!currentData) return;
     var rows = document.querySelectorAll("#reportRows tr");
-    var lines = [
-      "## cpUniverse PC Clinic",
-      "Rx",
-      "Computer: " + document.getElementById("reportComputer").textContent,
-      "Date: " + document.getElementById("reportDate").textContent,
-      "PC type: " + document.getElementById("reportType").textContent,
-      "Report no: " + document.getElementById("reportNumber").textContent,
-      "",
-      "## Examination"
-    ];
-    for (var i = 0; i < rows.length; i++) {
-      var cells = rows[i].querySelectorAll("td");
-      lines.push(cells[0].textContent + ": " +
-        cells[1].textContent + " - " + cells[2].textContent);
-    }
-    lines.push("");
-    lines.push("## Diagnosis");
-    lines.push(document.getElementById("diagnosis").textContent);
-    lines.push("");
-    lines.push("## Advice");
     var advice = document.querySelectorAll("#advice li");
+    var adviceItems = [];
     for (var j = 0; j < advice.length; j++) {
-      lines.push("- " + advice[j].textContent);
+      adviceItems.push(advice[j].textContent);
     }
-    lines.push("");
-    lines.push("Disclaimer: This is a real hardware status report, not a medical diagnosis.");
 
     window.cpUniverse.savePdf({
+      type: "report",
       title: "cpUniverse PC Report",
       fileName: "cpUniverse-PC-Report.pdf",
-      lines: lines
+      data: {
+        computer: document.getElementById("reportComputer").textContent,
+        date: document.getElementById("reportDate").textContent,
+        pcType: document.getElementById("reportType").textContent,
+        reportNumber: document.getElementById("reportNumber").textContent,
+        rows: Array.from(rows).map(function (row) {
+          return Array.from(row.querySelectorAll("td")).map(function (cell) {
+            return cell.textContent;
+          });
+        }),
+        diagnosis: document.getElementById("diagnosis").textContent,
+        advice: adviceItems
+      }
     });
   });
 

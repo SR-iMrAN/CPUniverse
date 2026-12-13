@@ -70,6 +70,32 @@ function runPowerShell(command) {
   });
 }
 
+function parseJsonOrNull(text) {
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    return null;
+  }
+}
+
+function getWindowsGpuMetrics() {
+  if (process.platform !== "win32") {
+    return Promise.resolve(null);
+  }
+
+  return runPowerShell(
+    "$usageSamples=(Get-Counter '\\GPU Engine(*)\\Utilization Percentage' -ErrorAction SilentlyContinue).CounterSamples; " +
+    "$memorySamples=(Get-Counter '\\GPU Process Memory(*)\\Dedicated Usage' -ErrorAction SilentlyContinue).CounterSamples; " +
+    "$usage=($usageSamples | Measure-Object -Property CookedValue -Sum); " +
+    "$memory=($memorySamples | Measure-Object -Property CookedValue -Sum); " +
+    "$adapter=(Get-CimInstance Win32_VideoController | Sort-Object AdapterRAM -Descending | Select-Object -First 1).AdapterRAM; " +
+    "if (($usageSamples.Count -gt 0) -or ($memorySamples.Count -gt 0) -or $adapter) { " +
+    "[pscustomobject]@{usage=if ($usageSamples.Count -gt 0) { [math]::Round([math]::Min(100,[double]$usage.Sum),1) } else { $null }; " +
+    "memoryUsed=if ($memorySamples.Count -gt 0) { [math]::Round(([double]$memory.Sum/1MB),1) } else { $null }; " +
+    "memoryTotal=if ($adapter) { [math]::Round(([double]$adapter/1MB),1) } else { $null }} | ConvertTo-Json -Compress }"
+  ).then(parseJsonOrNull);
+}
+
 function readLocalData() {
   const fileName = path.join(app.getPath("userData"), "cpUniverse.json");
   try {
@@ -116,7 +142,8 @@ async function getSystemData() {
     safeCall(si.baseboard(), null, 60000),
     safeCall(si.bios(), null, 60000),
     safeCall(si.osInfo(), null, 60000),
-    safeCall(si.inetLatency("1.1.1.1"), null, 10000)
+    safeCall(si.inetLatency("1.1.1.1"), null, 10000),
+    safeCall(getWindowsGpuMetrics(), null, 15000)
   ]);
 
   const currentLoad = results[0];
@@ -135,12 +162,32 @@ async function getSystemData() {
   const bios = results[13];
   const osInfo = results[14];
   const ping = results[15];
+  const windowsGpu = results[16];
 
   let winInstallDate = "N/A";
+  let batteryStatus = null;
+  let acLineStatus = null;
   if (process.platform === "win32") {
-    winInstallDate = await runPowerShell(
-      '$v=(Get-CimInstance Win32_OperatingSystem).InstallDate; if ($v) { $v.ToString("yyyy-MM-dd") }'
-    );
+    const windowsDetails = await Promise.all([
+      runPowerShell(
+        '$v=(Get-CimInstance Win32_OperatingSystem).InstallDate; if ($v) { $v.ToString("yyyy-MM-dd") }'
+      ),
+      runPowerShell(
+        '$b=Get-CimInstance Win32_Battery | Select-Object -First 1; if ($b) { [string]$b.BatteryStatus }'
+      ),
+      runPowerShell(
+        '$b=Get-CimInstance -Namespace root/WMI -ClassName BatteryStatus -ErrorAction SilentlyContinue | Select-Object -First 1; if ($b) { [string][int]$b.PowerOnline }'
+      )
+    ]);
+    winInstallDate = windowsDetails[0];
+    batteryStatus = Number(windowsDetails[1]);
+    acLineStatus = Number(windowsDetails[2]);
+    if (!Number.isInteger(batteryStatus)) {
+      batteryStatus = null;
+    }
+    if (!Number.isInteger(acLineStatus)) {
+      acLineStatus = null;
+    }
   }
 
   const localData = readLocalData();
@@ -252,6 +299,15 @@ async function getSystemData() {
   const controller = graphics && graphics.controllers && graphics.controllers[0]
     ? graphics.controllers[0]
     : null;
+  const gpuUsage = controller
+    ? numberOrNull(controller.utilizationGpu)
+    : null;
+  const gpuMemoryUsed = controller
+    ? numberOrNull(controller.memoryUsed)
+    : null;
+  const gpuMemoryTotal = controller
+    ? numberOrNull(controller.memoryTotal)
+    : null;
 
   const ramModules = memLayout.map(function (module) {
     return {
@@ -277,6 +333,19 @@ async function getSystemData() {
   const batteryMaxCapacity = battery
     ? numberOrNull(battery.maxcapacity || battery.maxCapacity)
     : null;
+  const batteryHasBattery = battery
+    ? Boolean(battery.hasbattery || battery.hasBattery)
+    : false;
+  const batteryCharging = batteryStatus !== null
+    ? (batteryStatus >= 6 && batteryStatus <= 9) || batteryStatus === 11
+    : battery ? Boolean(battery.ischarging || battery.isCharging) : false;
+  const batteryAcConnected = batteryStatus !== null
+    ? acLineStatus !== null
+      ? acLineStatus === 1
+      : batteryStatus === 2 ||
+        batteryStatus >= 6 && batteryStatus <= 9 ||
+        batteryStatus === 11
+    : battery ? Boolean(battery.acconnected || battery.acConnected) : false;
 
   return {
     cpu: {
@@ -309,15 +378,15 @@ async function getSystemData() {
     },
     gpu: {
       model: controller ? safeText(controller.model) : "N/A",
-      usage: controller
-        ? numberOrNull(controller.utilizationGpu)
-        : null,
-      memoryUsed: controller
-        ? numberOrNull(controller.memoryUsed)
-        : null,
-      memoryTotal: controller
-        ? numberOrNull(controller.memoryTotal)
-        : null,
+      usage: gpuUsage !== null && gpuUsage > 0
+        ? gpuUsage
+        : windowsGpu ? numberOrNull(windowsGpu.usage) : null,
+      memoryUsed: gpuMemoryUsed !== null
+        ? gpuMemoryUsed
+        : windowsGpu ? numberOrNull(windowsGpu.memoryUsed) : null,
+      memoryTotal: gpuMemoryTotal !== null && gpuMemoryTotal > 0
+        ? gpuMemoryTotal
+        : windowsGpu ? numberOrNull(windowsGpu.memoryTotal) : null,
       temperature: controller
         ? numberOrNull(controller.temperatureGpu)
         : null,
@@ -344,13 +413,15 @@ async function getSystemData() {
       sessionBytes: networkSessionBytes
     },
     battery: {
-      available: Boolean(battery),
-      hasBattery: battery ? Boolean(battery.hasbattery) : false,
+      available: process.platform === "win32" ||
+        batteryHasBattery ||
+        batteryStatus !== null,
+      hasBattery: batteryHasBattery || batteryStatus !== null,
       percent: battery && battery.percent !== undefined
         ? numberOrNull(battery.percent)
         : null,
-      charging: battery ? Boolean(battery.ischarging) : false,
-      acConnected: battery ? Boolean(battery.acconnected) : false,
+      charging: batteryCharging,
+      acConnected: batteryAcConnected,
       timeRemaining: battery
         ? numberOrNull(
             battery.timeremaining !== undefined
@@ -460,7 +531,7 @@ ipcMain.handle("save-purchase-date", async function (event, date) {
 });
 
 ipcMain.handle("save-pdf", async function (event, options) {
-  if (!options || !Array.isArray(options.lines)) {
+  if (!options || !options.type || !options.data) {
     return { success: false, error: "Invalid PDF information." };
   }
 
@@ -475,35 +546,24 @@ ipcMain.handle("save-pdf", async function (event, options) {
   }
 
   try {
-    const pdf = new jsPDF();
+    const isCard = options.type === "id-card";
+    const pdf = new jsPDF({
+      orientation: isCard ? "landscape" : "portrait",
+      unit: "mm",
+      format: "a4"
+    });
     pdf.setProperties({
       title: options.title || "cpUniverse",
       subject: "PC information",
       creator: "cpUniverse"
     });
 
-    let y = 18;
-    for (let i = 0; i < options.lines.length; i++) {
-      const line = String(options.lines[i]);
-      if (line === "") {
-        y += 4;
-      } else if (line.startsWith("## ")) {
-        y += 6;
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(14);
-        pdf.text(line.slice(3), 14, y);
-        pdf.setFontSize(11);
-      } else {
-        const wrapped = pdf.splitTextToSize(line, 182);
-        for (let w = 0; w < wrapped.length; w++) {
-          if (y > 278) {
-            pdf.addPage();
-            y = 18;
-          }
-          pdf.text(wrapped[w], 14, y);
-          y += 6;
-        }
-      }
+    if (isCard) {
+      drawIdCardPdf(pdf, options.data);
+    } else if (options.type === "report") {
+      drawReportPdf(pdf, options.data);
+    } else {
+      return { success: false, error: "Unknown PDF document type." };
     }
 
     const pdfBuffer = Buffer.from(pdf.output("arraybuffer"));
@@ -513,6 +573,167 @@ ipcMain.handle("save-pdf", async function (event, options) {
     return { success: false, error: "Could not create the PDF." };
   }
 });
+
+function drawCardPanel(pdf, x, y, width, height, title, rows) {
+  pdf.setDrawColor(0);
+  pdf.setLineWidth(0.45);
+  pdf.setFillColor(255, 255, 255);
+  pdf.rect(x, y, width, height, "FD");
+  pdf.setFillColor(0, 0, 0);
+  pdf.rect(x, y, width, 13, "F");
+  pdf.setTextColor(255, 255, 255);
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(16);
+  pdf.text(title, x + 5, y + 8.7);
+
+  pdf.setTextColor(0, 0, 0);
+  pdf.setFont("helvetica", "normal");
+  pdf.setFontSize(10);
+  let rowY = y + 18;
+  rows.forEach(function (row) {
+    pdf.setTextColor(85, 85, 85);
+    pdf.text(row[0], x + 5, rowY);
+    pdf.setTextColor(0, 0, 0);
+    pdf.setFont("helvetica", "bold");
+    const valueLines = pdf.splitTextToSize(String(row[1]), width - 64);
+    pdf.text(valueLines, x + width - 5, rowY, { align: "right" });
+    pdf.setFont("helvetica", "normal");
+    pdf.setDrawColor(160, 160, 160);
+    pdf.setLineDashPattern([0.5, 0.5], 0);
+    pdf.line(x + 5, rowY + 2.2, x + width - 5, rowY + 2.2);
+    pdf.setLineDashPattern([], 0);
+    rowY += Math.max(11, valueLines.length * 4.5 + 6);
+  });
+}
+
+function drawIdCardPdf(pdf, data) {
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  const panelWidth = 128;
+  const panelHeight = 174;
+  const gap = 12;
+  const x = (pageWidth - panelWidth * 2 - gap) / 2;
+  const y = 25;
+
+  drawCardPanel(pdf, x, y, panelWidth, panelHeight, "Front", data.front);
+  drawCardPanel(
+    pdf,
+    x + panelWidth + gap,
+    y,
+    panelWidth,
+    panelHeight,
+    "Back",
+    data.back
+  );
+  pdf.setFont("helvetica", "normal");
+  pdf.setFontSize(9);
+  pdf.setTextColor(85, 85, 85);
+  pdf.text("cpUniverse Device ID Card", pageWidth / 2, 210, {
+    align: "center"
+  });
+}
+
+function drawReportPdf(pdf, data) {
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  const left = 15;
+  const right = pageWidth - 15;
+  const contentWidth = right - left;
+
+  pdf.setDrawColor(0);
+  pdf.setLineWidth(0.45);
+  pdf.rect(left, 15, contentWidth, 267);
+  pdf.setFillColor(0, 0, 0);
+  pdf.rect(left, 15, contentWidth, 1.2, "F");
+
+  pdf.setTextColor(0, 0, 0);
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(20);
+  pdf.text("cpUniverse PC Clinic", left + 8, 32);
+  pdf.setFont("helvetica", "normal");
+  pdf.setFontSize(10);
+  pdf.text("System health report", left + 8, 39);
+  pdf.setFont("times", "bolditalic");
+  pdf.setFontSize(34);
+  pdf.text("Rx", right - 8, 39, { align: "right" });
+  pdf.setDrawColor(0);
+  pdf.line(left + 8, 44, right - 8, 44);
+
+  pdf.setFont("helvetica", "normal");
+  pdf.setFontSize(10);
+  pdf.rect(left + 8, 51, contentWidth - 16, 24);
+  pdf.text("Computer:", left + 12, 59);
+  pdf.setFont("helvetica", "bold");
+  pdf.text(data.computer, left + 33, 59);
+  pdf.setFont("helvetica", "normal");
+  pdf.text("Date:", left + 112, 59);
+  pdf.setFont("helvetica", "bold");
+  pdf.text(data.date, left + 123, 59);
+  pdf.setFont("helvetica", "normal");
+  pdf.text("PC type:", left + 12, 68);
+  pdf.setFont("helvetica", "bold");
+  pdf.text(data.pcType, left + 31, 68);
+  pdf.setFont("helvetica", "normal");
+  pdf.text("Report no:", left + 112, 68);
+  pdf.setFont("helvetica", "bold");
+  pdf.text(data.reportNumber, left + 134, 68);
+
+  const tableX = left + 8;
+  const tableY = 82;
+  const tableWidth = contentWidth - 16;
+  const columns = [35, 75, 54];
+  const rowHeight = 12;
+  pdf.setFillColor(235, 235, 235);
+  pdf.rect(tableX, tableY, tableWidth, rowHeight, "FD");
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(10);
+  pdf.text("Part", tableX + 3, tableY + 8);
+  pdf.text("Reading", tableX + columns[0] + 3, tableY + 8);
+  pdf.text("Status", tableX + columns[0] + columns[1] + 3, tableY + 8);
+
+  let rowY = tableY + rowHeight;
+  pdf.setFont("helvetica", "normal");
+  data.rows.forEach(function (row) {
+    pdf.rect(tableX, rowY, tableWidth, rowHeight);
+    pdf.text(row[0], tableX + 3, rowY + 8);
+    pdf.text(row[1], tableX + columns[0] + 3, rowY + 8);
+    pdf.setFont("helvetica", "bold");
+    pdf.text(row[2], tableX + columns[0] + columns[1] + 3, rowY + 8);
+    pdf.setFont("helvetica", "normal");
+    rowY += rowHeight;
+  });
+
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(14);
+  pdf.text("Diagnosis", left + 8, rowY + 12);
+  pdf.setDrawColor(0);
+  pdf.line(left + 8, rowY + 15, right - 8, rowY + 15);
+  pdf.setFont("helvetica", "normal");
+  pdf.setFontSize(10);
+  pdf.text(data.diagnosis, left + 8, rowY + 23);
+
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(14);
+  pdf.text("Advice", left + 8, rowY + 38);
+  pdf.line(left + 8, rowY + 41, right - 8, rowY + 41);
+  pdf.setFont("helvetica", "normal");
+  pdf.setFontSize(10);
+  data.advice.forEach(function (item, index) {
+    pdf.text((index + 1) + ". " + item, left + 10, rowY + 49 + index * 7);
+  });
+
+  pdf.setDrawColor(0);
+  pdf.line(right - 76, 248, right - 8, 248);
+  pdf.setFont("helvetica", "normal");
+  pdf.setFontSize(9);
+  pdf.text("cpUniverse System Doctor", right - 42, 254, {
+    align: "center"
+  });
+  pdf.setTextColor(85, 85, 85);
+  pdf.text(
+    "This report is a real hardware status report and is not a medical diagnosis.",
+    left + 8,
+    268
+  );
+}
 
 app.whenReady().then(createWindow);
 

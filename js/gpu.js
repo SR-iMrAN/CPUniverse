@@ -17,6 +17,10 @@
     var data = await window.cpUniverse.getSystemData(forceRefresh === true);
     document.getElementById("gpuModel").textContent = data.gpu.model;
     document.getElementById("gpuUsage").textContent = formatPercent(data.gpu.usage);
+    var usageBar = document.getElementById("gpuUsageBar");
+    usageBar.style.width = typeof data.gpu.usage === "number"
+      ? Math.max(0, Math.min(100, data.gpu.usage)) + "%"
+      : "0%";
     var vram = "N/A";
     if (typeof data.gpu.memoryUsed === "number" &&
         typeof data.gpu.memoryTotal === "number") {

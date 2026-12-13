@@ -140,11 +140,12 @@ p {
 .page-loader {
   display: none;
   position: fixed;
-  inset: 0;
+  top: 12px;
+  right: 12px;
   z-index: 20;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, .9);
+  pointer-events: none;
 }
 
 .page-loader.visible {
@@ -154,15 +155,17 @@ p {
 .page-loader-box {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   border: 2px solid #000;
   background: #fff;
-  padding: 14px 18px;
+  padding: 7px 10px;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, .18);
+  font-size: 12px;
 }
 
 .page-loader-spinner {
-  width: 23px;
-  height: 23px;
+  width: 18px;
+  height: 18px;
   border: 3px solid #ccc;
   border-top-color: #000;
   border-radius: 50%;
