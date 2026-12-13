@@ -1,0 +1,138 @@
+.network-layout {
+  display: grid;
+  grid-template-columns: minmax(420px, 1.5fr) minmax(280px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.network-scene {
+  padding: 10px;
+}
+
+.network-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #000;
+}
+
+.road-surface {
+  fill: #666;
+  stroke: #000;
+  stroke-width: 2;
+}
+
+.road-dashes {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-dasharray: 20 18;
+}
+
+.down-dashes {
+  animation: road-flow-right 1.2s linear infinite;
+}
+
+.up-dashes {
+  animation: road-flow-left 1.2s linear infinite;
+}
+
+.lane-label {
+  fill: #000;
+  font: bold 13px Arial, Helvetica, sans-serif;
+}
+
+.scene-note {
+  fill: #555;
+  font: 12px Arial, Helvetica, sans-serif;
+}
+
+.cloud circle,
+.cloud path {
+  fill: #e3e3e3;
+  stroke: #000;
+  stroke-width: 2;
+}
+
+.cloud text,
+.computer text {
+  fill: #000;
+  font: bold 12px Arial, Helvetica, sans-serif;
+  text-anchor: middle;
+}
+
+.computer rect {
+  fill: #222;
+  stroke: #000;
+  stroke-width: 2;
+}
+
+.computer path {
+  fill: none;
+  stroke: #000;
+  stroke-width: 4;
+}
+
+.network-car {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.network-car.is-moving {
+  opacity: 1;
+}
+
+.network-car rect:first-child {
+  fill: #4a90d9;
+  stroke: #000;
+  stroke-width: 2;
+}
+
+.network-car.up-car rect:first-child {
+  fill: #f08a3c;
+}
+
+.network-car .car-window {
+  fill: #fff;
+  stroke: #000;
+}
+
+.network-car .wheel {
+  fill: #000;
+}
+
+.network-details h2 {
+  margin: 0 0 8px;
+}
+
+.network-details .rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid #ccc;
+  padding: 10px 0;
+}
+
+.network-details .rows b {
+  text-align: right;
+}
+
+@keyframes road-flow-right {
+  to { stroke-dashoffset: -38; }
+}
+
+@keyframes road-flow-left {
+  to { stroke-dashoffset: 38; }
+}
+
+@media (max-width: 800px) {
+  .network-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road-dashes {
+    animation: none;
+  }
+}

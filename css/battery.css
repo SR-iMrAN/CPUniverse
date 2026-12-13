@@ -1,0 +1,105 @@
+.battery-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.tank-scene {
+  min-height: 430px;
+  border: 2px solid #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.water-tank {
+  width: min(100%, 340px);
+  height: auto;
+  max-height: 365px;
+}
+
+.tank-wave {
+  animation: water-drift 2.4s linear infinite;
+  display: none;
+}
+
+.tank-wave.visible {
+  display: block;
+}
+
+.power-arrow {
+  display: none;
+}
+
+.power-arrow.visible {
+  display: block;
+}
+
+.tank-reading {
+  font: bold 27px Arial, Helvetica, sans-serif;
+  fill: #000;
+}
+
+.tank-mode {
+  font: bold 13px Arial, Helvetica, sans-serif;
+  fill: #000;
+}
+
+.tank-caption,
+.battery-note {
+  color: #555;
+  font-size: 13px;
+}
+
+.tank-caption {
+  margin-top: 6px;
+}
+
+.battery-details {
+  align-self: stretch;
+}
+
+.battery-details h2 {
+  margin: 0 0 8px;
+}
+
+.battery-details .rows > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 1px solid #ccc;
+  padding: 10px 0;
+}
+
+.battery-details .rows b {
+  text-align: right;
+}
+
+.battery-note {
+  margin: 16px 0 0;
+}
+
+@keyframes water-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-24px); }
+}
+
+@media (max-width: 760px) {
+  .battery-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tank-scene {
+    min-height: 370px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tank-wave {
+    animation: none;
+  }
+}

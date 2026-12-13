@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/network.css">
+  <title>Network - cpUniverse</title>
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <a class="button button-plain back-button" href="#home">← Back</a>
+      <div class="page-title">
+        <h1>Network Traffic</h1>
+        <p>Two-way traffic flow for this computer. Cars move with measured network activity.</p>
+      </div>
+      <span class="status-tag" id="networkTag"><i></i><b>Checking</b></span>
+    </header>
+
+    <div class="network-layout">
+      <section class="network-scene box">
+        <svg id="networkSvg" viewBox="0 0 720 350" role="img" aria-label="Download and upload roads between the internet and this PC">
+          <g class="cloud">
+              <circle cx="64" cy="157" r="25"/>
+              <circle cx="97" cy="142" r="34"/>
+              <circle cx="131" cy="159" r="25"/>
+              <path d="M43 167 H151"/>
+              <text x="96" y="210">Internet</text>
+          </g>
+          <g class="computer">
+            <rect x="630" y="126" width="56" height="42"/>
+            <path d="M658 168 V181 M642 182 H674"/>
+            <text x="658" y="210">Your PC</text>
+          </g>
+
+          <text x="12" y="36" class="lane-label">DOWNLOAD · coming in →</text>
+          <rect x="0" y="50" width="720" height="60" class="road-surface"/>
+          <line x1="0" y1="80" x2="720" y2="80" class="road-dashes down-dashes"/>
+          <g class="network-car down-car">
+            <rect width="44" height="22" rx="2"/>
+            <rect x="8" y="4" width="11" height="8" class="car-window"/>
+            <rect x="25" y="4" width="11" height="8" class="car-window"/>
+            <circle cx="11" cy="23" r="4" class="wheel"/>
+            <circle cx="34" cy="23" r="4" class="wheel"/>
+          </g>
+          <g class="network-car down-car">
+            <rect width="44" height="22" rx="2"/>
+            <rect x="8" y="4" width="11" height="8" class="car-window"/>
+            <rect x="25" y="4" width="11" height="8" class="car-window"/>
+            <circle cx="11" cy="23" r="4" class="wheel"/>
+            <circle cx="34" cy="23" r="4" class="wheel"/>
+          </g>
+          <g class="network-car down-car">
+            <rect width="44" height="22" rx="2"/>
+            <rect x="8" y="4" width="11" height="8" class="car-window"/>
+            <rect x="25" y="4" width="11" height="8" class="car-window"/>
+            <circle cx="11" cy="23" r="4" class="wheel"/>
+            <circle cx="34" cy="23" r="4" class="wheel"/>
+          </g>
+
+          <text x="708" y="322" text-anchor="end" class="lane-label">← UPLOAD · going out</text>
+          <rect x="0" y="235" width="720" height="60" class="road-surface"/>
+          <line x1="0" y1="265" x2="720" y2="265" class="road-dashes up-dashes"/>
+          <g class="network-car up-car">
+            <rect width="44" height="22" rx="2"/>
+            <rect x="8" y="4" width="11" height="8" class="car-window"/>
+            <rect x="25" y="4" width="11" height="8" class="car-window"/>
+            <circle cx="11" cy="23" r="4" class="wheel"/>
+            <circle cx="34" cy="23" r="4" class="wheel"/>
+          </g>
+          <g class="network-car up-car">
+            <rect width="44" height="22" rx="2"/>
+            <rect x="8" y="4" width="11" height="8" class="car-window"/>
+            <rect x="25" y="4" width="11" height="8" class="car-window"/>
+            <circle cx="11" cy="23" r="4" class="wheel"/>
+            <circle cx="34" cy="23" r="4" class="wheel"/>
+          </g>
+          <g class="network-car up-car">
+            <rect width="44" height="22" rx="2"/>
+            <rect x="8" y="4" width="11" height="8" class="car-window"/>
+            <rect x="25" y="4" width="11" height="8" class="car-window"/>
+            <circle cx="11" cy="23" r="4" class="wheel"/>
+            <circle cx="34" cy="23" r="4" class="wheel"/>
+          </g>
+          <text x="12" y="348" class="scene-note">No per-application network values are estimated.</text>
+        </svg>
+      </section>
+
+      <section class="box network-details">
+        <h2>Live connection</h2>
+        <div class="rows">
+          <div><span>Download</span><b id="networkDown">N/A</b></div>
+          <div><span>Upload</span><b id="networkUp">N/A</b></div>
+          <div><span>Ping</span><b id="networkPing">N/A</b></div>
+          <div><span>Connection</span><b id="networkStatus">N/A</b></div>
+          <div><span>Session data</span><b id="sessionData">N/A</b></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="../js/system-api.js"></script>
+  <script src="../js/network.js"></script>
+</body>
+</html>

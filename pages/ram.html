@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/ram.css">
+  <title>RAM - cpUniverse</title>
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <a class="button button-plain back-button" href="#home">← Back</a>
+      <div class="page-title">
+        <h1>RAM City</h1>
+        <p>Buildings represent the biggest applications by memory use. Select one for details.</p>
+      </div>
+      <span class="status-tag" id="ramTag"><i></i><b>Checking</b></span>
+    </header>
+
+    <div class="ram-layout">
+      <section class="city-scene">
+        <div class="city-skyline" id="ramCity" aria-label="Applications shown as city buildings"></div>
+        <div class="city-ground"></div>
+      </section>
+
+      <aside class="ram-side">
+        <section class="box memory-card">
+          <h2>Memory</h2>
+          <div class="rows">
+            <div><span>Used</span><b id="ramUsed">N/A</b></div>
+            <div><span>Available</span><b id="ramAvailable">N/A</b></div>
+            <div><span>Total</span><b id="ramTotal">N/A</b></div>
+          </div>
+          <div class="memory-bar"><span id="ramBar"></span></div>
+        </section>
+        <section class="box app-details" id="ramDetails">
+          <h2>Application details</h2>
+          <p>Select a building to see its grouped processes.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script src="../js/system-api.js"></script>
+  <script src="../js/ram.js"></script>
+</body>
+</html>

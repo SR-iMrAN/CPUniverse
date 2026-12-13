@@ -1,0 +1,194 @@
+.ram-layout {
+  display: grid;
+  grid-template-columns: minmax(420px, 1.5fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.city-scene {
+  min-height: 430px;
+  border: 2px solid #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px 18px 0;
+  background: #fff;
+}
+
+.city-skyline {
+  height: 360px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 4px 8px;
+}
+
+.building-wrap {
+  flex: 0 0 82px;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.building-label {
+  max-width: 100%;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.building-size {
+  color: #555;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.building {
+  width: min(100%, 82px);
+  min-height: 42px;
+  border: 2px solid #000;
+  padding: 7px 5px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: start;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.building-height-15 { height: 15%; }
+.building-height-20 { height: 20%; }
+.building-height-25 { height: 25%; }
+.building-height-30 { height: 30%; }
+.building-height-35 { height: 35%; }
+.building-height-40 { height: 40%; }
+.building-height-45 { height: 45%; }
+.building-height-50 { height: 50%; }
+.building-height-55 { height: 55%; }
+.building-height-60 { height: 60%; }
+.building-height-65 { height: 65%; }
+.building-height-70 { height: 70%; }
+.building-height-75 { height: 75%; }
+.building-height-80 { height: 80%; }
+
+.building:hover,
+.building:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+  filter: brightness(.9);
+}
+
+.building-window {
+  height: 8px;
+  border: 1px solid #000;
+  background: #fff;
+}
+
+.building-0 { background: #4a90d9; }
+.building-1 { background: #3fae7a; }
+.building-2 { background: #9a86dc; }
+.building-3 { background: #f08a3c; }
+.building-4 { background: #e6c34a; }
+.building-5 { background: #dc6f86; }
+.building-6 { background: #48a8b6; }
+.building-7 { background: #7aa34a; }
+.building-8 { background: #d384c2; }
+.building-9 { background: #8e6c50; }
+.building-others { background: #c9d1d8; }
+
+.city-ground {
+  height: 30px;
+  flex: none;
+  border-top: 2px solid #000;
+  background: #9fc99f;
+  margin: 0 -18px;
+}
+
+.ram-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.memory-card h2,
+.app-details h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.memory-card .rows > div,
+.app-details .rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #ccc;
+  padding: 8px 0;
+}
+
+.memory-bar {
+  height: 15px;
+  border: 2px solid #000;
+  margin-top: 12px;
+}
+
+.memory-bar span {
+  display: block;
+  height: 100%;
+  background: #000;
+}
+
+.memory-0 { width: 0%; }
+.memory-5 { width: 5%; }
+.memory-10 { width: 10%; }
+.memory-15 { width: 15%; }
+.memory-20 { width: 20%; }
+.memory-25 { width: 25%; }
+.memory-30 { width: 30%; }
+.memory-35 { width: 35%; }
+.memory-40 { width: 40%; }
+.memory-45 { width: 45%; }
+.memory-50 { width: 50%; }
+.memory-55 { width: 55%; }
+.memory-60 { width: 60%; }
+.memory-65 { width: 65%; }
+.memory-70 { width: 70%; }
+.memory-75 { width: 75%; }
+.memory-80 { width: 80%; }
+.memory-85 { width: 85%; }
+.memory-90 { width: 90%; }
+.memory-95 { width: 95%; }
+.memory-100 { width: 100%; }
+
+.app-details p {
+  margin: 0;
+  color: #555;
+}
+
+@media (max-width: 800px) {
+  .ram-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .city-scene {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .city-skyline {
+    gap: 4px;
+  }
+
+  .building {
+    padding: 4px 2px;
+    gap: 3px;
+  }
+}

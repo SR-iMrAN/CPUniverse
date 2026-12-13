@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cpUniverse</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/nav.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <strong>cpUniverse</strong>
+        <span>Your PC, Your Universe</span>
+      </div>
+      <span class="sample-label">Live PC data</span>
+    </header>
+
+    <nav class="navbar" id="navbar" aria-label="Pages">
+      <a href="#home" data-page="home">Home</a>
+      <a href="#cpu" data-page="cpu">CPU</a>
+      <a href="#ram" data-page="ram">RAM</a>
+      <a href="#gpu" data-page="gpu">GPU</a>
+      <a href="#storage" data-page="storage">Storage</a>
+      <a href="#network" data-page="network">Network</a>
+      <a href="#battery" data-page="battery">Battery</a>
+      <a href="#id-card" data-page="id-card">ID Card</a>
+      <a href="#report" data-page="report">Report</a>
+    </nav>
+
+    <main class="page-area">
+      <iframe id="pageFrame" title="cpUniverse page"></iframe>
+    </main>
+  </div>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

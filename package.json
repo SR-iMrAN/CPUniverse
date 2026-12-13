@@ -1,0 +1,52 @@
+{
+  "name": "cpuniverse",
+  "version": "1.0.0",
+  "description": "cpUniverse - Your PC, Your Universe",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis",
+    "docs:pdf": "node scripts/generate-documentation.js"
+  },
+  "dependencies": {
+    "systeminformation": "^5.23.14",
+    "jspdf": "^2.5.2"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.cpuniverse.desktop",
+    "productName": "cpUniverse",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "pages/**/*",
+      "css/**/*",
+      "js/**/*",
+      "electron/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

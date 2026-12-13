@@ -1,0 +1,93 @@
+.page-head > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.paper {
+  width: min(100%, 820px);
+  margin: 0 auto;
+  border: 2px solid #000;
+  padding: clamp(14px, 3vw, 26px);
+  background: #fff;
+}
+
+.paper-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  border-bottom: 3px solid #000;
+  padding-bottom: 12px;
+}
+
+.paper-head strong {
+  font-size: 21px;
+}
+
+.rx {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 48px;
+  font-weight: bold;
+  font-style: italic;
+  line-height: 1;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 18px;
+  border: 1px solid #000;
+  padding: 12px;
+  margin: 16px 0;
+}
+
+.paper table {
+  width: 100%;
+  margin-bottom: 18px;
+  border-collapse: collapse;
+}
+
+.paper th,
+.paper td {
+  border: 1px solid #000;
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.paper th {
+  background: #eee;
+}
+
+.paper h2 {
+  margin: 16px 0 6px;
+  font-size: 17px;
+  border-bottom: 1px solid #000;
+  padding-bottom: 4px;
+}
+
+.paper ol {
+  padding-left: 22px;
+}
+
+.signature {
+  width: 230px;
+  margin: 26px 0 16px auto;
+  border-top: 1px solid #000;
+  padding-top: 5px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.paper > p:last-child {
+  color: #555;
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 560px) {
+  .info {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/gpu.css">
+  <title>GPU - cpUniverse</title>
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <a class="button button-plain back-button" href="#home">← Back</a>
+      <div class="page-title">
+        <h1>GPU Moon</h1>
+        <p>Graphics processor readings. Unsupported sensor values are shown as N/A.</p>
+      </div>
+      <span class="status-tag" id="gpuTag"><i></i><b>Checking</b></span>
+    </header>
+    <div class="moon-layout">
+      <div class="moon">
+        <svg viewBox="0 0 300 260" role="img" aria-label="Graphics card floating in a cratered moon">
+          <circle cx="150" cy="125" r="95" fill="#e3e3e3" stroke="#000" stroke-width="3"/>
+          <circle cx="112" cy="83" r="14" fill="#c5c5c5" stroke="#000" stroke-width="2"/>
+          <circle cx="198" cy="157" r="20" fill="#c5c5c5" stroke="#000" stroke-width="2"/>
+          <circle cx="188" cy="73" r="8" fill="#c5c5c5" stroke="#000" stroke-width="2"/>
+          <rect x="72" y="106" width="156" height="54" fill="#222" stroke="#000" stroke-width="3"/>
+          <circle cx="189" cy="133" r="18" fill="#fff" stroke="#000" stroke-width="3"/>
+          <circle cx="189" cy="133" r="6" fill="#000"/>
+          <text x="120" y="140" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">GPU</text>
+        </svg>
+      </div>
+      <div class="box">
+        <h2>Details</h2>
+        <div class="rows">
+          <div><span>GPU model</span><b id="gpuModel">N/A</b></div>
+          <div><span>Usage</span><b id="gpuUsage">N/A</b></div>
+          <div><span>VRAM</span><b id="gpuVram">N/A</b></div>
+          <div><span>Temperature</span><b id="gpuTemp">N/A</b></div>
+          <div><span>Driver</span><b id="gpuDriver">N/A</b></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+<script src="../js/system-api.js"></script>
+<script src="../js/gpu.js"></script>
+</html>

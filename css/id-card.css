@@ -1,0 +1,60 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 360px));
+  justify-content: center;
+  gap: 18px;
+}
+
+.card {
+  min-height: 390px;
+  border: 2px solid #000;
+  padding: 16px;
+  background: #fff;
+}
+
+.card h2 {
+  margin: -16px -16px 12px;
+  padding: 11px 16px;
+  background: #000;
+  color: #fff;
+  font-size: 18px;
+}
+
+.card .rows > div {
+  display: grid;
+  grid-template-columns: minmax(90px, 38%) minmax(0, 1fr);
+  gap: 10px;
+  border-bottom: 1px dotted #999;
+  padding: 9px 0;
+}
+
+.card .rows span {
+  color: #555;
+}
+
+.card .rows b {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.purchase {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.purchase input {
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+  padding: 7px;
+  font: inherit;
+}
+
+@media (max-width: 720px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

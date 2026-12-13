@@ -1,0 +1,47 @@
+.moon-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.moon {
+  min-height: 340px;
+  border: 2px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.moon svg {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+}
+
+.moon-layout .box h2 {
+  margin: 0 0 8px;
+}
+
+.moon-layout .rows > div {
+  padding: 11px 0;
+}
+
+.gpu-bar {
+  height: 15px;
+  border: 2px solid #000;
+  margin-top: 12px;
+}
+
+.gpu-bar span {
+  display: block;
+  height: 100%;
+  background: #000;
+}
+
+@media (max-width: 760px) {
+  .moon-layout {
+    grid-template-columns: 1fr;
+  }
+}

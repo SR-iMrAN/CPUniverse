@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cpu.css">
+  <title>CPU - cpUniverse</title>
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <a class="button button-plain back-button" href="#home">← Back</a>
+      <div class="page-title">
+        <h1>CPU</h1>
+        <p>Processor activity and per-core load. The heartbeat speed follows CPU usage.</p>
+      </div>
+      <span class="status-tag" id="cpuTag"><i></i><b>Checking</b></span>
+    </header>
+    <div class="grid">
+      <div class="box">
+        <h2>Live heartbeat</h2>
+        <div class="ecg"><canvas id="ecg"></canvas></div>
+        <p class="chart-note">A moving illustration of processor load, not a medical ECG.</p>
+        <h2 class="core-title">Per-core usage</h2>
+        <div class="core-bars" id="coreBars"></div>
+      </div>
+      <div class="box">
+        <h2>Details</h2>
+        <div class="rows">
+          <div><span>CPU model</span><b id="cpuModel">N/A</b></div>
+          <div><span>Cores and threads</span><b id="cpuCores">N/A</b></div>
+          <div><span>Usage</span><b id="cpuUsage">N/A</b></div>
+          <div><span>Speed</span><b id="cpuSpeed">N/A</b></div>
+          <div><span>Temperature</span><b id="cpuTemp">N/A</b></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="../js/system-api.js"></script>
+  <script src="../js/cpu.js"></script>
+</body>
+</html>

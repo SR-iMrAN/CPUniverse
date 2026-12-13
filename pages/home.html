@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <title>Home - cpUniverse</title>
+</head>
+<body>
+  <main class="home-layout">
+    <header class="page-head home-page-head">
+      <div class="page-title">
+        <h1>Your PC Universe</h1>
+        <p>Live readings from your computer.</p>
+      </div>
+    </header>
+    <section class="box universe" aria-label="PC universe drawing">
+      <svg viewBox="0 0 720 440" role="img" aria-label="CPU in the centre with other PC parts around it">
+        <g class="world-line">
+          <line x1="360" y1="220" x2="150" y2="100"/>
+          <line x1="360" y1="220" x2="590" y2="100"/>
+          <line x1="360" y1="220" x2="105" y2="300"/>
+          <line x1="360" y1="220" x2="610" y2="310"/>
+        </g>
+
+        <g class="node" data-page="cpu" role="button" tabindex="0" aria-label="Open CPU page">
+          <g class="sun-rays" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round">
+            <line x1="360" y1="128" x2="360" y2="108"/>
+            <line x1="360" y1="332" x2="360" y2="312"/>
+            <line x1="268" y1="220" x2="248" y2="220"/>
+            <line x1="472" y1="220" x2="452" y2="220"/>
+            <line x1="295" y1="155" x2="281" y2="141"/>
+            <line x1="425" y1="285" x2="439" y2="299"/>
+            <line x1="425" y1="155" x2="439" y2="141"/>
+            <line x1="295" y1="285" x2="281" y2="299"/>
+          </g>
+          <circle class="sun-core" cx="360" cy="220" r="70" fill="#ffd84d" stroke="#000000" stroke-width="3"/>
+          <rect x="300" y="170" width="120" height="100" fill="#222222" stroke="#000000" stroke-width="3"/>
+          <text x="360" y="226" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff">CPU</text>
+          <rect class="label-box" x="290" y="300" width="140" height="46"/>
+          <circle id="nodeCpuDot" class="node-dot is-unknown" cx="304" cy="315" r="6"/>
+          <text class="label-name" x="318" y="319">CPU</text>
+          <text class="label-value" id="cpuValue" x="300" y="336">N/A</text>
+        </g>
+
+        <g class="node" data-page="ram" role="button" tabindex="0" aria-label="Open RAM page">
+          <rect x="70" y="62" width="34" height="72" fill="#4a90d9" stroke="#000000" stroke-width="2"/>
+          <rect x="110" y="38" width="42" height="96" fill="#3fae7a" stroke="#000000" stroke-width="2"/>
+          <rect x="158" y="82" width="34" height="52" fill="#f08a3c" stroke="#000000" stroke-width="2"/>
+          <rect class="label-box" x="70" y="145" width="140" height="46"/>
+          <circle id="nodeRamDot" class="node-dot is-unknown" cx="84" cy="160" r="6"/>
+          <text class="label-name" x="98" y="164">RAM City</text>
+          <text class="label-value" id="ramValue" x="80" y="181">N/A</text>
+        </g>
+
+        <g class="node" data-page="gpu" role="button" tabindex="0" aria-label="Open GPU page">
+          <circle class="moon-disc" cx="590" cy="92" r="48" fill="#d9e3ef" stroke="#000000" stroke-width="3"/>
+          <circle cx="610" cy="72" r="48" fill="#ffffff"/>
+          <circle cx="573" cy="71" r="7" fill="#aebfd1" stroke="#000000" stroke-width="2"/>
+          <circle cx="566" cy="101" r="11" fill="#b9cadb" stroke="#000000" stroke-width="2"/>
+          <rect x="566" y="82" width="48" height="22" fill="#222222" stroke="#000000" stroke-width="2"/>
+          <text x="590" y="97" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">GPU</text>
+          <rect class="label-box" x="520" y="150" width="140" height="46"/>
+          <circle id="nodeGpuDot" class="node-dot is-unknown" cx="534" cy="165" r="6"/>
+          <text class="label-name" x="548" y="169">GPU Moon</text>
+          <text class="label-value" id="gpuValue" x="530" y="186">N/A</text>
+        </g>
+
+        <g class="node" data-page="network" role="button" tabindex="0" aria-label="Open Network page">
+          <rect x="30" y="286" width="150" height="16" fill="#666666" stroke="#000000" stroke-width="2"/>
+          <polygon points="105,214 86,284 124,284" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+          <line x1="92" y1="262" x2="118" y2="262" stroke="#000000" stroke-width="3"/>
+          <rect class="label-box" x="35" y="322" width="140" height="46"/>
+          <circle id="nodeNetworkDot" class="node-dot is-unknown" cx="49" cy="337" r="6"/>
+          <text class="label-name" x="63" y="341">Network</text>
+          <text class="label-value" id="networkValue" x="45" y="358">N/A</text>
+        </g>
+
+        <g class="node" data-page="storage" role="button" tabindex="0" aria-label="Open Storage page">
+          <polygon points="534,290 600,258 666,290" fill="#8a97a3" stroke="#000000" stroke-width="3"/>
+          <rect x="542" y="290" width="116" height="62" fill="#c9d1d8" stroke="#000000" stroke-width="3"/>
+          <rect x="584" y="316" width="32" height="36" fill="#222222" stroke="#000000" stroke-width="2"/>
+          <rect class="label-box" x="530" y="368" width="140" height="46"/>
+          <circle id="nodeStorageDot" class="node-dot is-unknown" cx="544" cy="383" r="6"/>
+          <text class="label-name" x="558" y="387">Storage</text>
+          <text class="label-value" id="storageValue" x="540" y="404">N/A</text>
+        </g>
+
+        <g class="node" data-page="battery" role="button" tabindex="0" aria-label="Open Battery page">
+          <path d="M105 354 Q105 345 118 345 H153 Q166 345 166 354 V389 Q166 399 153 399 H118 Q105 399 105 389 Z" fill="#fff" stroke="#000" stroke-width="3"/>
+          <path id="homeWater" d="M108 393 H160 V389 Q160 393 153 393 H118 Q111 393 111 389 Z" fill="#9a9a9a"/>
+          <path d="M115 400 L106 421 M156 400 L165 421 M101 422 H170" fill="none" stroke="#000" stroke-width="3"/>
+          <rect class="label-box" x="178" y="382" width="140" height="46"/>
+          <circle id="nodeBatteryDot" class="node-dot is-unknown" cx="192" cy="397" r="6"/>
+          <text class="label-name" x="206" y="401">Battery</text>
+          <text class="label-value" id="batteryValue" x="188" y="418">N/A</text>
+        </g>
+      </svg>
+    </section>
+
+    <section>
+      <div class="box">
+        <h2>PC health</h2>
+        <div class="health-word">
+          <span class="status-dot" id="healthDot"></span>
+          <span id="healthWord">Loading data...</span>
+        </div>
+        <p>Live readings are checked automatically.</p>
+      </div>
+
+      <div class="box home-status">
+        <h3>Component status</h3>
+        <div class="status-list" id="statusList"></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="box quick" aria-label="Quick overview">
+    <div><small>CPU</small><strong id="quickCpu">N/A</strong></div>
+    <div><small>RAM used</small><strong id="quickRam">N/A</strong></div>
+    <div><small>GPU</small><strong id="quickGpu">N/A</strong></div>
+    <div><small>Storage</small><strong id="quickStorage">N/A</strong></div>
+  </section>
+
+  <div class="home-actions">
+    <button class="button" id="reportButton" type="button">View Report</button>
+    <button class="button button-plain" id="idCardButton" type="button">Device ID Card</button>
+  </div>
+
+  <script src="../js/system-api.js"></script>
+  <script src="../js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+.home-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+}
+
+.home-page-head {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.universe {
+  min-height: 420px;
+}
+
+.universe svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.world-line {
+  fill: none;
+  stroke: #000000;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+.node {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.sun-core,
+.moon-disc {
+  transition: filter .2s ease;
+}
+
+.node:hover .sun-core,
+.node:hover .moon-disc {
+  filter: brightness(.93);
+}
+
+.node .label-box {
+  fill: #ffffff;
+  stroke: #000000;
+  stroke-width: 2;
+}
+
+.node .label-name {
+  fill: #000000;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.node .label-value {
+  fill: #555555;
+  font-size: 11px;
+}
+
+.node-dot {
+  stroke: #000;
+  stroke-width: 1.5;
+}
+
+.node-dot.is-healthy { fill: var(--g); }
+.node-dot.is-warning { fill: var(--y); }
+.node-dot.is-critical { fill: var(--r); }
+.node-dot.is-unknown { fill: var(--n); }
+
+.node:hover .label-box {
+  fill: #000000;
+}
+
+.node:hover .label-name,
+.node:hover .label-value {
+  fill: #ffffff;
+}
+
+.health-word {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 8px 0 4px;
+}
+
+.status-dot {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #000000;
+  border-radius: 50%;
+  background: var(--g);
+  display: inline-block;
+}
+
+.status-dot.is-healthy { background: var(--g); }
+.status-dot.is-warning { background: var(--y); }
+.status-dot.is-critical { background: var(--r); }
+.status-dot.is-unknown { background: var(--n); }
+
+.home-status {
+  margin-top: 14px;
+}
+
+.status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.status-row {
+  display: grid;
+  grid-template-columns: 16px 70px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-row .value {
+  text-align: right;
+  font-weight: bold;
+}
+
+.quick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.quick strong,
+.quick small {
+  display: block;
+}
+
+.quick small {
+  color: #555555;
+}
+
+.home-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+@media (max-width: 850px) {
+  .home-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .quick {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

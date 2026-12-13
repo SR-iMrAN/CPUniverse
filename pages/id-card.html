@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/id-card.css">
+  <title>ID Card - cpUniverse</title>
+</head>
+<body>
+  <main class="page">
+    <div class="page-head">
+      <h1>Device ID Card</h1>
+      <button class="button" id="downloadCard" type="button">Download Card PDF</button>
+    </div>
+    <div class="cards">
+      <section class="card">
+        <h2>Front</h2>
+        <div class="rows">
+          <div><span>Device ID</span><b id="cardId">N/A</b></div>
+          <div><span>Computer</span><b id="cardComputer">N/A</b></div>
+          <div><span>Processor</span><b id="cardCpu">N/A</b></div>
+          <div><span>RAM</span><b id="cardRam">N/A</b></div>
+          <div><span>Storage</span><b id="cardStorage">N/A</b></div>
+          <div><span>Windows</span><b id="cardWindows">N/A</b></div>
+          <div><span>Purchase date</span><b id="cardPurchase">Not entered</b></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Back</h2>
+        <div class="rows">
+          <div><span>Motherboard</span><b id="cardBoard">N/A</b></div>
+          <div><span>BIOS</span><b id="cardBios">N/A</b></div>
+          <div><span>Graphics</span><b id="cardGraphics">N/A</b></div>
+          <div><span>RAM maker</span><b id="cardRamMaker">N/A</b></div>
+          <div><span>Windows install</span><b id="cardWinInstall">N/A</b></div>
+          <div><span>First seen</span><b id="cardFirstSeen">N/A</b></div>
+          <div><span>Serial</span><b>Hidden</b></div>
+        </div>
+      </section>
+    </div>
+    <div class="box purchase">
+      <label for="purchaseDate"><strong>Purchase date:</strong></label>
+      <input id="purchaseDate" type="date">
+      <button class="button" id="saveDate" type="button">Save</button>
+    </div>
+  </main>
+  <script src="../js/system-api.js"></script>
+  <script src="../js/id-card.js"></script>
+</body>
+</html>

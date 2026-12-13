@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/battery.css">
+  <title>Battery - cpUniverse</title>
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <a class="button button-plain back-button" href="#home">← Back</a>
+      <div class="page-title">
+        <h1>Battery Water Tank</h1>
+        <p id="batterySub">Reading battery information...</p>
+      </div>
+      <span class="status-tag" id="batteryTag"><i></i><b>Checking</b></span>
+    </header>
+
+    <div class="battery-layout">
+      <section class="tank-scene" aria-label="Battery level shown as water in a tank">
+        <svg class="water-tank" viewBox="0 0 360 390" role="img" aria-labelledby="tankTitle tankDescription">
+          <title id="tankTitle">Battery water tank</title>
+          <desc id="tankDescription">Water level represents remaining laptop battery. Desktop PCs use AC power.</desc>
+          <defs>
+            <clipPath id="tankClip">
+              <path d="M92 93 Q92 76 111 76 H249 Q268 76 268 93 V268 Q268 285 249 285 H111 Q92 285 92 268 Z"/>
+            </clipPath>
+          </defs>
+          <path d="M115 73 V50 H245 V73" fill="none" stroke="#000" stroke-width="6"/>
+          <path d="M85 94 Q85 68 111 68 H249 Q275 68 275 94 V270 Q275 293 249 293 H111 Q85 293 85 270 Z" fill="#fff" stroke="#000" stroke-width="5"/>
+          <g clip-path="url(#tankClip)">
+            <rect id="tankWater" x="92" y="285" width="176" height="0" fill="#82b9df"/>
+            <path id="tankWave" class="tank-wave" d="" fill="#4a90d9"/>
+          </g>
+          <path d="M99 302 L72 354 H112 L127 302 M261 302 L288 354 H248 L233 302" fill="#fff" stroke="#000" stroke-width="5"/>
+          <path d="M60 355 H300" fill="none" stroke="#000" stroke-width="6"/>
+          <path d="M170 68 V35 H190 V68" fill="#fff" stroke="#000" stroke-width="4"/>
+          <path d="M180 20 V35" stroke="#000" stroke-width="5"/>
+          <text id="tankText" x="180" y="189" text-anchor="middle" class="tank-reading">N/A</text>
+          <text id="tankModeText" x="180" y="222" text-anchor="middle" class="tank-mode">Checking power</text>
+          <path id="powerArrow" class="power-arrow" d="M180 18 V2 M174 8 L180 2 L186 8" fill="none" stroke="#1c9a60" stroke-width="4"/>
+        </svg>
+        <div class="tank-caption">Battery level shown as water level</div>
+      </section>
+
+      <section class="box battery-details">
+        <h2>Power details</h2>
+        <div class="rows">
+          <div><span>Battery level</span><b id="batteryLevel">N/A</b></div>
+          <div><span>Power source</span><b id="batterySource">N/A</b></div>
+          <div><span>Status</span><b id="batteryStatus">N/A</b></div>
+          <div><span>Battery health</span><b id="batteryHealth">N/A</b></div>
+          <div><span>Time remaining</span><b id="batteryTime">N/A</b></div>
+        </div>
+        <p class="battery-note">Laptops switch automatically between AC power when plugged in and DC battery power when unplugged. A desktop without a battery always uses AC power.</p>
+      </section>
+    </div>
+  </main>
+  <script src="../js/system-api.js"></script>
+  <script src="../js/battery.js"></script>
+</body>
+</html>

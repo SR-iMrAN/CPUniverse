@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/storage.css">
+  <title>Storage - cpUniverse</title>
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <a class="button button-plain back-button" href="#home">← Back</a>
+      <div class="page-title">
+        <h1>Storage Rooms</h1>
+        <p>Each room represents a drive. Filled boxes show used space; empty spaces show free space.</p>
+      </div>
+      <span class="status-tag" id="storageTag"><i></i><b>Checking</b></span>
+    </header>
+
+    <div class="drive-grid" id="driveList"></div>
+    <p class="storage-legend">Boxes are a simple space visualization, not a list of individual files.</p>
+
+    <section class="box bios-room">
+      <h2>System control room · BIOS</h2>
+      <div class="rows">
+        <div><span>BIOS vendor and version</span><b id="biosMaker">N/A</b></div>
+        <div><span>Release date</span><b id="biosDate">N/A</b></div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/system-api.js"></script>
+  <script src="../js/storage.js"></script>
+</body>
+</html>

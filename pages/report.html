@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/report.css">
+  <title>Report - cpUniverse</title>
+</head>
+<body>
+  <main class="page">
+    <div class="page-head">
+      <h1>System Report</h1>
+      <div>
+        <button class="button button-plain" id="refreshReport" type="button">Refresh Report</button>
+        <button class="button" id="downloadReport" type="button">Download PDF</button>
+      </div>
+    </div>
+    <div class="paper">
+      <div class="paper-head">
+        <div><strong>cpUniverse PC Clinic</strong><br>System health report</div>
+        <div class="rx">Rx</div>
+      </div>
+      <div class="info">
+        <div><span>Computer:</span> <strong id="reportComputer">N/A</strong></div>
+        <div><span>Date:</span> <strong id="reportDate">N/A</strong></div>
+        <div><span>PC type:</span> <strong id="reportType">N/A</strong></div>
+        <div><span>Report no:</span> <strong id="reportNumber">N/A</strong></div>
+      </div>
+      <table>
+        <thead><tr><th>Part</th><th>Reading</th><th>Status</th></tr></thead>
+        <tbody id="reportRows"></tbody>
+      </table>
+      <h2>Diagnosis</h2>
+      <p id="diagnosis">Checking the PC.</p>
+      <h2>Advice</h2>
+      <ol id="advice"></ol>
+      <div class="signature">cpUniverse System Doctor</div>
+      <p>This report is a real hardware status report and is not a medical diagnosis.</p>
+    </div>
+  </main>
+</body>
+<script src="../js/system-api.js"></script>
+<script src="../js/report.js"></script>
+</html>
