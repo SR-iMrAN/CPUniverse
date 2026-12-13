@@ -49,6 +49,28 @@
   transition: filter .2s ease;
 }
 
+.cpu-pulse {
+  stroke-dasharray: 112;
+  stroke-dashoffset: 112;
+  animation: cpu-pulse 1.6s linear infinite;
+}
+
+@keyframes cpu-pulse {
+  to { stroke-dashoffset: 0; }
+}
+
+.city-buildings {
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .12));
+}
+
+.building-lights {
+  opacity: .9;
+}
+
+.network-icon {
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .12));
+}
+
 .node:hover .sun-core,
 .node:hover .moon-disc {
   filter: brightness(.93);

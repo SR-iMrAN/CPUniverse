@@ -1,6 +1,6 @@
 {
   "name": "cpuniverse",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "cpUniverse - Your PC, Your Universe",
   "main": "electron/main.js",
   "scripts": {

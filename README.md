@@ -32,8 +32,8 @@ npm run build:win
 The installer is written to:
 
 ```text
-dist\cpUniverse Setup 1.0.0.exe
-``
+dist\cpUniverse Setup 1.0.1.exe
+```
 
 It is an NSIS installer for 64-bit Windows. The installer:
 
@@ -112,10 +112,10 @@ Each HTML page loads its own JavaScript and stylesheet. For example, `pages/cpu.
 
 | Page | HTML | JavaScript | Stylesheet | Purpose |
 |---|---|---|---|---|
-| Home | `pages/home.html` | `js/home.js` | `css/home.css` | CPU sun, GPU moon, PC health, component status, quick overview |
-| CPU | `pages/cpu.html` | `js/cpu.js` | `css/cpu.css` | CPU information, per-core bars, animated heartbeat |
+| Home | `pages/home.html` | `js/home.js` | `css/home.css` | CPU sun with heartbeat, GPU moon, redesigned RAM City and Network, PC health |
+| CPU | `pages/cpu.html` | `js/cpu.js` | `css/cpu.css` | CPU information, per-core bars, load-driven animated heartbeat |
 | RAM | `pages/ram.html` | `js/ram.js` | `css/ram.css` | Memory totals, ten largest apps, grouped process details |
-| GPU | `pages/gpu.html` | `js/gpu.js` | `css/gpu.css` | Graphics model, usage, VRAM, temperature, and driver |
+| GPU | `pages/gpu.html` | `js/gpu.js` | `css/gpu.css` | Graphics model, usage bar, VRAM, temperature, and driver |
 | Storage | `pages/storage.html` | `js/storage.js` | `css/storage.css` | Drive rooms, used/free space, physical-drive information, BIOS |
 | Network | `pages/network.html` | `js/network.js` | `css/network.css` | Network rates, ping, session traffic, animated road lanes |
 | Battery | `pages/battery.html` | `js/battery.js` | `css/battery.css` | Water-tank battery level and detected AC/DC power state |
@@ -149,18 +149,20 @@ Hardware data is collected in the Electron main process, not imported into front
 
 System collection is cached for 15 seconds to reduce repeated Windows hardware queries. Every page automatically requests a new reading every 15 seconds, and the **Refresh** button requests a fresh reading instead of using that cache. Concurrent requests share the same in-flight collection. A system-information query can take up to 60 seconds before it times out; the ping query has a 10-second limit. If a hardware sensor or Windows API does not provide a reading, the related value remains `N/A`.
 
+On Windows, GPU usage and memory are also read from Performance Counters when the adapter's own sensors do not provide them. Battery AC/DC state uses Windows battery status and power-source information, so a disconnected battery is shown as **DC Battery** even when it is fully charged.
+
 The RAM page groups processes by executable name and converts `memRss` from kilobytes to bytes. It displays the ten largest applications plus an `Others` grouping. Building heights are relative to the largest displayed application, so a 6 MB app appears taller than a 1 MB app. An `Others` value of 0 MB produces the minimum-height building instead of a large building. If `memRss` is unavailable, the collector falls back to the process memory percentage multiplied by total RAM.
 
 Windows installation date is read with PowerShell in the main process. The purchase date and first-seen date are stored in the app's local user-data file.
 
 ### Loading and refresh
 
-The shared loader appears while a page waits for a hardware-data response. Every page refreshes automatically every 15 seconds. Each page's **Refresh** button dispatches a page refresh and forces a new system-data collection. The CPU heartbeat stays flat while its first reading or a forced refresh is in progress; after a valid reading arrives, its speed and height follow CPU load.
+The shared loader is a compact, non-blocking indicator at the bottom-left of the page, so it does not cover the **Refresh** button or hide the current UI. Every page refreshes automatically every 15 seconds. Each page's **Refresh** button dispatches a page refresh and forces a new system-data collection. The CPU heartbeat stays flat while its first reading or a forced refresh is in progress; after a valid reading arrives, its speed and shape follow CPU load.
 
 ### PDF and local data
 
 - The ID Card purchase date is saved locally through an IPC request.
-- ID Card and Report PDFs are created with jsPDF in the main process.
+- ID Card and Report PDFs are created with jsPDF in the main process using styled layouts that match the application screens.
 - Saving a PDF opens the Windows Save dialog. The app does not expose a general filesystem API to page scripts.
 - Full hardware serial numbers are not shown on the ID Card.
 

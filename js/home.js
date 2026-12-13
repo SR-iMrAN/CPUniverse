@@ -44,6 +44,12 @@
     var batteryPercent = data.battery.hasBattery ? data.battery.percent : null;
 
     document.getElementById("cpuValue").textContent = formatPercent(data.cpu.usage);
+    var cpuPulse = document.getElementById("homeCpuPulse");
+    var cpuUsage = typeof data.cpu.usage === "number"
+      ? Math.max(0, Math.min(100, data.cpu.usage))
+      : 0;
+    cpuPulse.style.animationDuration =
+      (cpuUsage >= 70 ? 0.8 : cpuUsage >= 30 ? 1.35 : 2.1) + "s";
     document.getElementById("ramValue").textContent = formatBytes(data.ram.used);
     document.getElementById("gpuValue").textContent = formatPercent(data.gpu.usage);
     document.getElementById("storageValue").textContent =
