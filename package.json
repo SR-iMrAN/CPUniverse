@@ -5,12 +5,11 @@
   "main": "electron/main.js",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win nsis",
-    "docs:pdf": "node scripts/generate-documentation.js"
+    "build:win": "electron-builder --win nsis"
   },
   "dependencies": {
-    "systeminformation": "^5.23.14",
-    "jspdf": "^2.5.2"
+    "jspdf": "^2.5.2",
+    "systeminformation": "^5.23.14"
   },
   "devDependencies": {
     "electron": "^33.2.1",

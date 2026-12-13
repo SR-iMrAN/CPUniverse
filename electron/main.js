@@ -174,9 +174,9 @@ async function getSystemData() {
         pids: []
       };
     }
-    const memoryBytes = numberOrNull(processItem.memRss);
-    appGroups[key].memory += memoryBytes !== null
-      ? memoryBytes
+    const memoryKilobytes = numberOrNull(processItem.memRss);
+    appGroups[key].memory += memoryKilobytes !== null
+      ? memoryKilobytes * 1024
       : mem && mem.total
         ? mem.total * (numberOrNull(processItem.mem) || 0) / 100
         : 0;

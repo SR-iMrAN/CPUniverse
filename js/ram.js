@@ -41,7 +41,7 @@
     details.appendChild(rows);
   }
 
-  function addBuilding(city, name, size, percent, colorClass, clickHandler) {
+  function addBuilding(city, name, size, relativeSize, colorClass, clickHandler) {
     var wrapper = document.createElement("div");
     wrapper.className = "building-wrap";
 
@@ -57,10 +57,9 @@
 
     var building = document.createElement("button");
     building.type = "button";
-    var buildingHeight = Math.max(
-      15,
-      Math.min(80, Math.round((percent || 0) * 3.2 / 5) * 5)
-    );
+    var buildingHeight = Math.round(
+      (15 + Math.max(0, Math.min(1, relativeSize || 0)) * 65) / 5
+    ) * 5;
     building.className = "building " + colorClass + " building-height-" + buildingHeight;
     building.setAttribute("aria-label", name + ", " + formatBytes(size));
     for (var i = 0; i < 9; i++) {
@@ -101,13 +100,16 @@
 
       var city = document.getElementById("ramCity");
       city.innerHTML = "";
+      var largestAppBytes = data.ram.topApps.reduce(function (largest, app) {
+        return Math.max(largest, app.memoryBytes || 0);
+      }, 0);
       for (var i = 0; i < data.ram.topApps.length; i++) {
         (function (app, index) {
           addBuilding(
             city,
             app.name,
             app.memoryBytes,
-            app.memoryPercent,
+            largestAppBytes > 0 ? app.memoryBytes / largestAppBytes : 0,
             "building-" + index,
             function () { showAppDetails(app); }
           );
@@ -129,7 +131,9 @@
         city,
         "Others",
         otherBytes,
-        data.ram.othersPercent,
+        largestAppBytes > 0 && otherBytes !== null
+          ? otherBytes / largestAppBytes
+          : 0,
         "building-others",
         function () { showAppDetails(others); }
       );
